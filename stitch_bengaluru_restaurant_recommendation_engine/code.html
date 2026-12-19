@@ -1,0 +1,213 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Restaurant recommendations — Home / Empty Form</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'page-bg': '#E8F7F8',
+        'surface': '#FFFFFF',
+        'primary-aqua': '#00A8B5',
+        'deep-aqua': '#067A84',
+        'soft-aqua-wash': '#D4F1F4',
+        'ink': '#12343A',
+        'muted-text': '#4F6B70',
+        'hairline': '#C5E4E8',
+        'notice-bg': '#FFF6E8',
+        'notice-text': '#8A4B08',
+        'on-aqua': '#FFFFFF',
+        'error-bg': '#FFEDEA',
+        'error-text': '#93000A',
+        'error-border': '#DE3730',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Wix Madefor Display"', 'sans-serif'],
+        'headline': ['"Wix Madefor Display"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-md': ['28px', { lineHeight: '34px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-lg': ['22px', { lineHeight: '28px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['18px', { lineHeight: '24px', letterSpacing: '-0.15px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Wix+Madefor+Display:wght@700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-page-bg text-ink font-body min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <!-- AppHeader -->
+  <header class="bg-soft-aqua-wash border-b border-hairline">
+    <div class="max-w-[1200px] mx-auto px-gutter-lg md:px-page-margin py-gutter-lg flex items-center gap-gutter-md">
+      <div class="w-10 h-10 rounded-full bg-surface border border-hairline flex items-center justify-center shrink-0">
+        <span class="material-symbols-outlined text-[22px] text-deep-aqua" aria-hidden="true">restaurant</span>
+      </div>
+      <div class="flex flex-col">
+        <h1 data-design-text-token="display-md" class="font-headline text-headline-lg md:text-display-md text-ink">Restaurant recommendations</h1>
+        <p data-design-text-token="body-sm" class="font-body text-body-sm text-muted-text">Bengaluru localities from the catalog.</p>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Two-Column Layout -->
+  <main class="flex-1 w-full max-w-[1200px] mx-auto px-gutter-lg md:px-page-margin py-gutter-xl">
+    <div class="grid grid-cols-1 lg:grid-cols-[380px_1fr] gap-gutter-xl items-start">
+
+      <!-- Left Column: PreferenceForm -->
+      <section aria-labelledby="form-heading" class="bg-surface border border-hairline rounded-md p-gutter-xl">
+        <h2 id="form-heading" data-design-text-token="headline-md" class="font-headline text-headline-md text-ink mb-gutter-lg">Find a restaurant</h2>
+        <form class="flex flex-col gap-gutter-lg" onsubmit="return false;">
+
+          <!-- LocationField -->
+          <label data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="with-icon" class="flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg text-ink">Location</span>
+            <div class="relative flex items-center">
+              <span class="material-symbols-outlined text-[20px] text-deep-aqua absolute left-gutter-md pointer-events-none" aria-hidden="true">location_on</span>
+              <input type="text" list="locality-suggestions" value="Banashankari" required placeholder="Search Bengaluru locality" class="w-full min-h-[44px] pl-10 pr-gutter-md py-gutter-sm rounded bg-surface border border-hairline text-ink font-body text-body-md placeholder:text-muted-text focus:outline-none focus:border-primary-aqua focus:ring-2 focus:ring-primary-aqua/30 transition-colors duration-state-change ease-state-change">
+              <datalist id="locality-suggestions">
+                <option value="Banashankari"></option>
+                <option value="Indiranagar"></option>
+                <option value="Koramangala"></option>
+                <option value="Jayanagar"></option>
+                <option value="Whitefield"></option>
+              </datalist>
+            </div>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-muted-text">Suggestions: Banashankari, Indiranagar, Koramangala, Jayanagar</span>
+          </label>
+
+          <!-- BudgetSelect -->
+          <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg text-ink">Budget for two</span>
+            <select required class="w-full min-h-[44px] px-gutter-md py-gutter-sm rounded bg-surface border border-hairline text-ink font-body text-body-md focus:outline-none focus:border-primary-aqua focus:ring-2 focus:ring-primary-aqua/30 transition-colors duration-state-change ease-state-change">
+              <option value="low">Low (under ₹400)</option>
+              <option value="medium" selected>Medium (₹400–₹800)</option>
+              <option value="high">High (above ₹800)</option>
+            </select>
+          </label>
+
+          <!-- CuisineField -->
+          <label data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="with-icon" class="flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg text-ink">Cuisine</span>
+            <div class="relative flex items-center">
+              <span class="material-symbols-outlined text-[20px] text-deep-aqua absolute left-gutter-md pointer-events-none" aria-hidden="true">restaurant_menu</span>
+              <input type="text" list="cuisine-suggestions" value="Italian" required placeholder="Search cuisine" class="w-full min-h-[44px] pl-10 pr-gutter-md py-gutter-sm rounded bg-surface border border-hairline text-ink font-body text-body-md placeholder:text-muted-text focus:outline-none focus:border-primary-aqua focus:ring-2 focus:ring-primary-aqua/30 transition-colors duration-state-change ease-state-change">
+              <datalist id="cuisine-suggestions">
+                <option value="Italian"></option>
+                <option value="Chinese"></option>
+                <option value="North Indian"></option>
+                <option value="South Indian"></option>
+                <option value="Cafe"></option>
+              </datalist>
+            </div>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-muted-text">Suggestions: Italian, Chinese, North Indian</span>
+          </label>
+
+          <!-- MinRatingField -->
+          <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg text-ink">Minimum rating</span>
+            <input type="number" min="0" max="5" step="0.1" value="4.0" required class="w-full min-h-[44px] px-gutter-md py-gutter-sm rounded bg-surface border border-hairline text-ink font-body text-body-md focus:outline-none focus:border-primary-aqua focus:ring-2 focus:ring-primary-aqua/30 transition-colors duration-state-change ease-state-change tabular-nums">
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-muted-text">Scale from 0 to 5, default 4.0</span>
+          </label>
+
+          <!-- PreferencesTextarea -->
+          <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-gutter-xs">
+            <div class="flex items-center justify-between gap-gutter-sm">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg text-ink">Additional preferences (optional)</span>
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-muted-text tabular-nums">13 / 500</span>
+            </div>
+            <textarea rows="3" maxlength="500" placeholder="quick service" class="w-full px-gutter-md py-gutter-sm rounded bg-surface border border-hairline text-ink font-body text-body-md placeholder:text-muted-text focus:outline-none focus:border-primary-aqua focus:ring-2 focus:ring-primary-aqua/30 transition-colors duration-state-change ease-state-change">quick service</textarea>
+          </label>
+
+          <!-- PrimaryButton -->
+          <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="submit" class="w-full inline-flex items-center justify-center min-h-[44px] px-gutter-xl py-gutter-md rounded-full bg-deep-aqua text-on-aqua font-label text-label-lg hover:bg-primary-aqua focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-aqua focus-visible:ring-offset-2 transition-colors duration-state-change ease-state-change">
+            <span data-design-text-token="label-lg">Show recommendations</span>
+          </button>
+
+        </form>
+      </section>
+
+      <!-- Right Column: Initial State before search -->
+      <section aria-live="polite" class="flex flex-col gap-gutter-lg">
+        <article data-component-id="card-action" data-component-type="card" data-component-variant="outlined" class="bg-surface border border-hairline rounded-md p-gutter-xl flex flex-col gap-gutter-md">
+          <div class="w-12 h-12 rounded-full bg-soft-aqua-wash border border-hairline flex items-center justify-center">
+            <span class="material-symbols-outlined text-[24px] text-deep-aqua" aria-hidden="true">travel_explore</span>
+          </div>
+          <header class="flex flex-col gap-gutter-xs">
+            <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-ink">Ready to filter the Bengaluru catalog</h2>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-muted-text max-w-prose text-pretty">
+              Adjust your locality, budget, cuisine, minimum rating, or preferences on the left, then select Show recommendations to see up to five matching restaurants with explanations.
+            </p>
+          </header>
+          <footer class="flex flex-wrap items-center gap-gutter-sm pt-gutter-xs">
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-muted-text">Popular localities:</span>
+            <button data-component-id="chip-action" data-component-type="chip" data-component-variant="action" type="button" class="inline-flex items-center min-h-[36px] px-gutter-lg py-gutter-xs rounded-full bg-soft-aqua-wash border border-hairline text-ink font-label text-label-lg hover:bg-primary-aqua hover:text-on-aqua hover:border-primary-aqua transition-colors duration-state-change ease-state-change">
+              <span data-design-text-token="label-lg">Banashankari</span>
+            </button>
+            <button data-component-id="chip-action" data-component-type="chip" data-component-variant="action" type="button" class="inline-flex items-center min-h-[36px] px-gutter-lg py-gutter-xs rounded-full bg-soft-aqua-wash border border-hairline text-ink font-label text-label-lg hover:bg-primary-aqua hover:text-on-aqua hover:border-primary-aqua transition-colors duration-state-change ease-state-change">
+              <span data-design-text-token="label-lg">Indiranagar</span>
+            </button>
+            <button data-component-id="chip-action" data-component-type="chip" data-component-variant="action" type="button" class="inline-flex items-center min-h-[36px] px-gutter-lg py-gutter-xs rounded-full bg-soft-aqua-wash border border-hairline text-ink font-label text-label-lg hover:bg-primary-aqua hover:text-on-aqua hover:border-primary-aqua transition-colors duration-state-change ease-state-change">
+              <span data-design-text-token="label-lg">Koramangala</span>
+            </button>
+            <button data-component-id="chip-action" data-component-type="chip" data-component-variant="action" type="button" class="inline-flex items-center min-h-[36px] px-gutter-lg py-gutter-xs rounded-full bg-soft-aqua-wash border border-hairline text-ink font-label text-label-lg hover:bg-primary-aqua hover:text-on-aqua hover:border-primary-aqua transition-colors duration-state-change ease-state-change">
+              <span data-design-text-token="label-lg">Jayanagar</span>
+            </button>
+          </footer>
+        </article>
+      </section>
+
+    </div>
+  </main>
+
+
+
+</body></html>

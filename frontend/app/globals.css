@@ -1,0 +1,44 @@
+@import "tailwindcss";
+
+:root {
+  --page-bg: #e8f7f8;
+  --surface: #ffffff;
+  --primary-aqua: #00a8b5;
+  --deep-aqua: #067a84;
+  --soft-aqua-wash: #d4f1f4;
+  --ink: #12343a;
+  --muted-text: #4f6b70;
+  --hairline: #c5e4e8;
+  --notice-bg: #fff6e8;
+  --notice-text: #8a4b08;
+  --on-aqua: #ffffff;
+  --error-bg: #ffedea;
+  --error-text: #93000a;
+  --error-border: #de3730;
+}
+
+@theme inline {
+  --color-page-bg: var(--page-bg);
+  --color-surface: var(--surface);
+  --color-primary-aqua: var(--primary-aqua);
+  --color-deep-aqua: var(--deep-aqua);
+  --color-soft-aqua-wash: var(--soft-aqua-wash);
+  --color-ink: var(--ink);
+  --color-muted-text: var(--muted-text);
+  --color-hairline: var(--hairline);
+  --color-notice-bg: var(--notice-bg);
+  --color-notice-text: var(--notice-text);
+  --color-on-aqua: var(--on-aqua);
+  --color-error-bg: var(--error-bg);
+  --color-error-text: var(--error-text);
+  --color-error-border: var(--error-border);
+  --font-sans: var(--font-instrument);
+  --font-display: var(--font-wix);
+  --font-mono: var(--font-source);
+}
+
+body {
+  background: var(--page-bg);
+  color: var(--ink);
+  font-family: var(--font-instrument), sans-serif;
+}

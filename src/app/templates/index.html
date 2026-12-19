@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Food Finder</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            "page-bg": "#E8F7F8",
+            "surface": "#FFFFFF",
+            "primary-aqua": "#00A8B5",
+            "deep-aqua": "#067A84",
+            "soft-aqua-wash": "#D4F1F4",
+            "ink": "#12343A",
+            "muted-text": "#4F6B70",
+            "hairline": "#C5E4E8",
+            "notice-bg": "#FFF6E8",
+            "notice-text": "#8A4B08",
+            "on-aqua": "#FFFFFF",
+            "error-bg": "#FFEDEA",
+            "error-text": "#93000A",
+            "error-border": "#DE3730",
+          },
+          borderRadius: {
+            sm: "4px",
+            DEFAULT: "8px",
+            md: "12px",
+            lg: "16px",
+            full: "9999px",
+          },
+          spacing: {
+            "gutter-xs": "4px",
+            "gutter-sm": "8px",
+            "gutter-md": "12px",
+            "gutter-lg": "16px",
+            "gutter-xl": "24px",
+            section: "32px",
+            "page-margin": "24px",
+          },
+          fontFamily: {
+            display: ['"Wix Madefor Display"', "sans-serif"],
+            headline: ['"Wix Madefor Display"', "sans-serif"],
+            title: ['"Instrument Sans"', "sans-serif"],
+            body: ['"Instrument Sans"', "sans-serif"],
+            label: ['"Instrument Sans"', "sans-serif"],
+            mono: ['"Source Code Pro"', "monospace"],
+          },
+          fontSize: {
+            "display-md": ["28px", { lineHeight: "34px", letterSpacing: "-0.4px", fontWeight: "700" }],
+            "headline-lg": ["22px", { lineHeight: "28px", letterSpacing: "-0.25px", fontWeight: "700" }],
+            "headline-md": ["18px", { lineHeight: "24px", letterSpacing: "-0.15px", fontWeight: "700" }],
+            "title-md": ["16px", { lineHeight: "22px", letterSpacing: "0px", fontWeight: "600" }],
+            "body-md": ["15px", { lineHeight: "22px", letterSpacing: "0px", fontWeight: "400" }],
+            "body-sm": ["13px", { lineHeight: "18px", letterSpacing: "0px", fontWeight: "400" }],
+            "label-lg": ["14px", { lineHeight: "20px", letterSpacing: "0.1px", fontWeight: "600" }],
+            "label-sm": ["12px", { lineHeight: "16px", letterSpacing: "0.1px", fontWeight: "500" }],
+            "mono-sm": ["12px", { lineHeight: "16px", letterSpacing: "0px", fontWeight: "500" }],
+          },
+        },
+      },
+    };
+  </script>
+  <link href="https://fonts.googleapis.com/css2?family=Wix+Madefor+Display:wght@700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    .restaurant-card {
+      background: #FFFFFF;
+      border: 1px solid #C5E4E8;
+      border-radius: 12px;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .restaurant-card h2 {
+      margin: 0;
+      font-family: "Wix Madefor Display", sans-serif;
+      font-size: 18px;
+      line-height: 24px;
+      letter-spacing: -0.15px;
+      font-weight: 700;
+      color: #12343A;
+    }
+    .restaurant-card .facts,
+    .restaurant-card .explanation,
+    .restaurant-card .secondary {
+      margin: 0;
+      font-family: "Instrument Sans", sans-serif;
+    }
+    .restaurant-card .facts {
+      color: #4F6B70;
+      font-size: 15px;
+      line-height: 22px;
+    }
+    .restaurant-card .explanation {
+      color: #12343A;
+      font-size: 15px;
+      line-height: 22px;
+    }
+    .restaurant-card .secondary {
+      color: #4F6B70;
+      font-size: 13px;
+      line-height: 18px;
+    }
+    .rating-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      min-height: 28px;
+      padding: 2px 10px;
+      border-radius: 9999px;
+      background: #D4F1F4;
+      color: #067A84;
+      font-family: "Instrument Sans", sans-serif;
+      font-size: 12px;
+      line-height: 16px;
+      font-weight: 600;
+    }
+  </style>
+</head>
+<body class="bg-page-bg text-ink font-body min-h-screen flex flex-col">
+  <header class="bg-soft-aqua-wash border-b border-hairline">
+    <div class="max-w-[1200px] mx-auto px-gutter-lg md:px-page-margin py-gutter-lg flex items-center gap-gutter-md">
+      <div class="w-10 h-10 rounded-full bg-surface border border-hairline flex items-center justify-center shrink-0">
+        <span class="material-symbols-outlined text-[22px] text-deep-aqua" aria-hidden="true">restaurant</span>
+      </div>
+      <div class="flex flex-col">
+        <h1 class="font-headline text-headline-lg md:text-display-md text-ink">Food Finder</h1>
+        <p class="font-body text-body-sm text-muted-text">Bengaluru localities from the catalog.</p>
+      </div>
+    </div>
+  </header>
+
+  <main class="flex-1 w-full max-w-[1200px] mx-auto px-gutter-lg md:px-page-margin py-gutter-xl">
+    {% if catalog_error %}
+      <section class="bg-error-bg border border-error-border rounded-md p-gutter-xl" role="alert">
+        <h2 class="font-headline text-headline-md text-error-text mb-gutter-sm">Catalog is not loaded</h2>
+        <p class="font-body text-body-md text-error-text">{{ catalog_error }}</p>
+      </section>
+    {% else %}
+      {% set show_results = error or result %}
+      <div class="{% if show_results %}grid grid-cols-1 lg:grid-cols-[380px_1fr] gap-gutter-xl items-start{% else %}flex justify-center{% endif %}">
+        <section aria-labelledby="form-heading" class="bg-surface border border-hairline rounded-md p-gutter-xl {% if show_results %}lg:sticky lg:top-gutter-xl{% else %}w-full max-w-[420px]{% endif %}">
+          <h2 id="form-heading" class="font-headline text-headline-md text-ink mb-gutter-lg">Find a restaurant</h2>
+          <form method="post" action="/" class="flex flex-col gap-gutter-lg" id="preference-form">
+            <label class="flex flex-col gap-gutter-xs" for="location">
+              <span class="font-label text-label-lg text-ink">Location</span>
+              <div class="relative flex items-center">
+                <span class="material-symbols-outlined text-[20px] text-deep-aqua absolute left-gutter-md pointer-events-none" aria-hidden="true">location_on</span>
+                <select
+                  id="location"
+                  name="location"
+                  required
+                  class="w-full min-h-[44px] pl-10 pr-gutter-md py-gutter-sm rounded bg-surface border border-hairline text-ink font-body text-body-md focus:outline-none focus:border-primary-aqua focus:ring-2 focus:ring-primary-aqua/30"
+                >
+                  <option value="" {% if not values.location %}selected{% endif %}>Select a Bengaluru locality</option>
+                  {% for name in locations %}
+                    <option value="{{ name }}" {% if values.location == name %}selected{% endif %}>{{ name }}</option>
+                  {% endfor %}
+                </select>
+              </div>
+            </label>
+
+            <label class="flex flex-col gap-gutter-xs" for="budget">
+              <span class="font-label text-label-lg text-ink">Budget for two</span>
+              <select
+                id="budget"
+                name="budget"
+                required
+                class="w-full min-h-[44px] px-gutter-md py-gutter-sm rounded bg-surface border border-hairline text-ink font-body text-body-md focus:outline-none focus:border-primary-aqua focus:ring-2 focus:ring-primary-aqua/30"
+              >
+                {% for value, label in budgets %}
+                  <option value="{{ value }}" {% if values.budget == value %}selected{% endif %}>{{ label }}</option>
+                {% endfor %}
+              </select>
+            </label>
+
+            <label class="flex flex-col gap-gutter-xs" for="cuisine">
+              <span class="font-label text-label-lg text-ink">Cuisine (optional)</span>
+              <div class="relative flex items-center">
+                <span class="material-symbols-outlined text-[20px] text-deep-aqua absolute left-gutter-md pointer-events-none" aria-hidden="true">restaurant_menu</span>
+                <input
+                  id="cuisine"
+                  name="cuisine"
+                  type="text"
+                  list="cuisine-options"
+                  value="{{ values.cuisine }}"
+                  placeholder="Any cuisine"
+                  autocomplete="off"
+                  class="w-full min-h-[44px] pl-10 pr-gutter-md py-gutter-sm rounded bg-surface border border-hairline text-ink font-body text-body-md placeholder:text-muted-text focus:outline-none focus:border-primary-aqua focus:ring-2 focus:ring-primary-aqua/30"
+                >
+                <datalist id="cuisine-options">
+                  {% for name in cuisines %}
+                    <option value="{{ name }}"></option>
+                  {% endfor %}
+                </datalist>
+              </div>
+              <span class="font-body text-body-sm text-muted-text">
+                Suggestions:
+                {% set cuisine_hints = [] %}
+                {% for name in ["Italian", "Chinese", "North Indian", "South Indian", "Cafe"] %}
+                  {% if name in cuisines %}{% set _ = cuisine_hints.append(name) %}{% endif %}
+                {% endfor %}
+                {% if not cuisine_hints %}{% set cuisine_hints = cuisines[:3] %}{% endif %}
+                {{ cuisine_hints[:3] | join(", ") }}
+              </span>
+            </label>
+
+            <label class="flex flex-col gap-gutter-xs" for="min_rating">
+              <span class="font-label text-label-lg text-ink">Minimum rating</span>
+              <input
+                id="min_rating"
+                name="min_rating"
+                type="number"
+                min="0"
+                max="5"
+                step="0.1"
+                required
+                value="{{ values.min_rating }}"
+                class="w-full min-h-[44px] px-gutter-md py-gutter-sm rounded bg-surface border border-hairline text-ink font-body text-body-md focus:outline-none focus:border-primary-aqua focus:ring-2 focus:ring-primary-aqua/30 tabular-nums"
+              >
+              <span class="font-body text-body-sm text-muted-text">Scale from 0 to 5, default 3.5</span>
+            </label>
+
+            <label class="flex flex-col gap-gutter-xs" for="preferences">
+              <div class="flex items-center justify-between gap-gutter-sm">
+                <span class="font-label text-label-lg text-ink">Additional preferences (optional)</span>
+                <span id="preference-count" class="font-mono text-mono-sm text-muted-text tabular-nums">{{ values.preferences|length }} / {{ preference_limit }}</span>
+              </div>
+              <textarea
+                id="preferences"
+                name="preferences"
+                rows="3"
+                maxlength="{{ preference_limit }}"
+                placeholder="quick service"
+                class="w-full px-gutter-md py-gutter-sm rounded bg-surface border border-hairline text-ink font-body text-body-md placeholder:text-muted-text focus:outline-none focus:border-primary-aqua focus:ring-2 focus:ring-primary-aqua/30"
+              >{{ values.preferences }}</textarea>
+            </label>
+
+            <button
+              type="submit"
+              class="w-full inline-flex items-center justify-center min-h-[44px] px-gutter-xl py-gutter-md rounded-full bg-deep-aqua text-on-aqua font-label text-label-lg hover:bg-primary-aqua focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-aqua focus-visible:ring-offset-2"
+            >
+              Show recommendations
+            </button>
+          </form>
+        </section>
+
+        {% if show_results %}
+        <section aria-live="polite" class="flex flex-col gap-gutter-lg">
+          {% if error %}
+            <article class="bg-error-bg border border-error-border rounded-md p-gutter-xl" role="alert">
+              <h2 class="font-headline text-headline-md text-error-text mb-gutter-sm">Could not run this search</h2>
+              <p class="font-body text-body-md text-error-text">{{ error }}</p>
+            </article>
+          {% endif %}
+
+          {% if result and result.status == "empty" %}
+            <article class="bg-surface border border-hairline rounded-md p-gutter-xl flex flex-col gap-gutter-md" role="status">
+              <div class="w-12 h-12 rounded-full bg-soft-aqua-wash border border-hairline flex items-center justify-center">
+                <span class="material-symbols-outlined text-[24px] text-deep-aqua" aria-hidden="true">search_off</span>
+              </div>
+              <header class="flex flex-col gap-gutter-xs">
+                <h2 class="font-headline text-headline-md text-ink">No restaurants to show</h2>
+                <p class="font-body text-body-md text-muted-text max-w-prose">{{ result.summary }}</p>
+              </header>
+              {% if result.known_locations %}
+                <p class="font-body text-body-sm text-muted-text">Try a locality from the catalog:</p>
+                <div class="flex flex-wrap items-center gap-gutter-sm">
+                  {% set example_locations = [] %}
+                  {% for name in ["Banashankari", "Indiranagar", "Koramangala", "Jayanagar", "Whitefield", "HSR", "BTM", "Malleshwaram"] %}
+                    {% if name in result.known_locations %}{% set _ = example_locations.append(name) %}{% endif %}
+                  {% endfor %}
+                  {% for name in result.known_locations %}
+                    {% if example_locations|length < 8 and name not in example_locations %}
+                      {% set _ = example_locations.append(name) %}
+                    {% endif %}
+                  {% endfor %}
+                  {% for name in example_locations %}
+                    <button
+                      type="button"
+                      data-fill-location="{{ name }}"
+                      class="inline-flex items-center min-h-[36px] px-gutter-lg py-gutter-xs rounded-full bg-soft-aqua-wash border border-hairline text-ink font-label text-label-lg hover:bg-primary-aqua hover:text-on-aqua hover:border-primary-aqua"
+                    >{{ name }}</button>
+                  {% endfor %}
+                </div>
+              {% endif %}
+            </article>
+          {% elif result and result.recommendations %}
+            {% if result.relaxations %}
+              <div class="bg-notice-bg text-notice-text rounded-md px-gutter-lg py-gutter-md font-body text-body-md" role="status">
+                <p>The search was widened. These steps ran in order:</p>
+                <ul class="mt-gutter-sm pl-gutter-xl list-disc">
+                  {% for step in result.relaxations %}
+                    <li>{{ step }}</li>
+                  {% endfor %}
+                </ul>
+              </div>
+            {% endif %}
+            <div class="flex flex-col gap-gutter-lg" aria-label="Recommendations">
+              {% for card in result.recommendations %}
+                <article class="restaurant-card">
+                  <div class="flex items-start justify-between gap-gutter-md">
+                    <h2>{{ card.name }}</h2>
+                    <span class="rating-pill">Rated {{ "%.1f" | format(card.rating) }}</span>
+                  </div>
+                  <p class="facts">
+                    {% if card.cuisines %}{{ card.cuisines | join(", ") }} · {% endif %}
+                    Rated {{ "%.1f" | format(card.rating) }}
+                    · {{ "₹{:,}".format(card.cost_for_two) }} for two
+                  </p>
+                  <p class="explanation">{{ card.explanation }}</p>
+                  <p class="secondary">
+                    {{ card.location }}
+                    · {{ card.votes }} votes
+                    {% if card.online_order %} · Online order: {{ card.online_order }}{% endif %}
+                    {% if card.book_table %} · Table booking: {{ card.book_table }}{% endif %}
+                  </p>
+                </article>
+              {% endfor %}
+            </div>
+          {% endif %}
+        </section>
+        {% endif %}
+      </div>
+    {% endif %}
+  </main>
+
+  <script>
+    (function () {
+      var locationInput = document.getElementById("location");
+      var preferences = document.getElementById("preferences");
+      var count = document.getElementById("preference-count");
+      var limit = {{ preference_limit }};
+
+      function fillLocation(name) {
+        if (!locationInput) return;
+        locationInput.value = name;
+        locationInput.focus();
+      }
+
+      document.querySelectorAll("[data-fill-location]").forEach(function (button) {
+        button.addEventListener("click", function () {
+          fillLocation(button.getAttribute("data-fill-location") || "");
+        });
+      });
+
+      if (preferences && count) {
+        var updateCount = function () {
+          count.textContent = preferences.value.length + " / " + limit;
+        };
+        preferences.addEventListener("input", updateCount);
+        updateCount();
+      }
+    })();
+  </script>
+</body>
+</html>
